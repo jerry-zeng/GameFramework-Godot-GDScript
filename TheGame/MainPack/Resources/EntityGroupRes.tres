@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="EntityGroupRes" load_steps=5 format=3 uid="uid://djctqe5r5p4nl"]
+
+[ext_resource type="Script" uid="uid://bx5nuuwvfrek3" path="res://TheGame/MainPack/Scripts/Resources/entity_group_config.gd" id="1_klg0y"]
+[ext_resource type="Script" uid="uid://b155fvq7qpco4" path="res://TheGame/MainPack/Scripts/Resources/entity_group_res.gd" id="2_jsk7b"]
+
+[sub_resource type="Resource" id="Resource_qojtf"]
+script = ExtResource("1_klg0y")
+name = "Actor"
+release_interval = 300.0
+capacity = 300
+expire_time = 300.0
+
+[sub_resource type="Resource" id="Resource_qt15u"]
+script = ExtResource("1_klg0y")
+name = "Bullet"
+release_interval = 300.0
+capacity = 300
+expire_time = 300.0
+
+[resource]
+script = ExtResource("2_jsk7b")
+entity_groups = Array[ExtResource("1_klg0y")]([SubResource("Resource_qojtf"), SubResource("Resource_qt15u")])

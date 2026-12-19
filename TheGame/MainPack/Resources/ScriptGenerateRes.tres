@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ScriptGenerateRes" format=3 uid="uid://bvgaedx8yqqot"]
+
+[ext_resource type="Script" path="res://TheGame/MainPack/Scripts/Resources/script_generate_res.gd" id="1_pysyp"]
+
+[resource]
+script = ExtResource("1_pysyp")

@@ -1,0 +1,12 @@
+class_name PlaySoundErrorCode
+extends RefCounted
+## 播放声音错误码。
+
+enum Code {
+	UNKNOWN = 0,
+	SOUND_GROUP_NOT_EXIST,
+	SOUND_GROUP_HAS_NO_AGENT,
+	LOAD_ASSET_FAILURE,
+	IGNORED_DUE_TO_LOW_PRIORITY,
+	SET_SOUND_ASSET_FAILURE,
+}

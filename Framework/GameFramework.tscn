@@ -1,0 +1,90 @@
+[gd_scene load_steps=27 format=3 uid="uid://bggentry001"]
+
+[ext_resource type="Script" uid="uid://davgdv7wkyxk1" path="res://Framework/GodotGameFrameworkCore/Base/game_entry.gd" id="1_entry"]
+[ext_resource type="Script" uid="uid://dn82kuvxqagqw" path="res://Framework/GodotGameFrameworkCore/Base/base_component.gd" id="2_base"]
+[ext_resource type="Script" uid="uid://34s74vdsl58m" path="res://Framework/GodotGameFrameworkCore/Event/event_component.gd" id="3_event"]
+[ext_resource type="Script" uid="uid://bdhboea3ixh2a" path="res://Framework/GodotGameFrameworkCore/Fsm/fsm_component.gd" id="4_fsm"]
+[ext_resource type="Script" uid="uid://daif4itm6twi2" path="res://Framework/GodotGameFrameworkCore/Procedure/procedure_component.gd" id="5_procedure"]
+[ext_resource type="Script" uid="uid://xb017p5ias2l" path="res://TheGame/MainPack/Scripts/Procedure/procedure_launch.gd" id="6_launch"]
+[ext_resource type="Script" uid="uid://34y3n353gal5" path="res://TheGame/MainPack/Scripts/Procedure/procedure_slice_test.gd" id="7_slice"]
+[ext_resource type="Script" uid="uid://du3o3iqreakep" path="res://Framework/GodotGameFrameworkCore/Setting/setting_component.gd" id="8_setting"]
+[ext_resource type="Script" uid="uid://drd2e4gaxi538" path="res://Framework/GodotGameFrameworkCore/DataNode/data_node_component.gd" id="9_datanode"]
+[ext_resource type="Script" uid="uid://dcwgtlu368r6" path="res://Framework/GodotGameFrameworkCore/ObjectPool/object_pool_component.gd" id="10_objectpool"]
+[ext_resource type="Script" uid="uid://en0lfgragfgi" path="res://Framework/GodotGameFrameworkCore/WebRequest/web_request_component.gd" id="11_webrequest"]
+[ext_resource type="Script" uid="uid://cytd4nyyjwtqm" path="res://Framework/GodotGameFrameworkCore/Download/download_component.gd" id="12_download"]
+[ext_resource type="Script" uid="uid://dvteiu0ndp86j" path="res://Framework/GodotGameFrameworkCore/Resource/resource_component.gd" id="13_resource"]
+[ext_resource type="Resource" uid="uid://bcd8sxd8oxjqv" path="res://TheGame/MainPack/Resources/UpdateSettingRes.tres" id="14_updatesetting"]
+[ext_resource type="Script" uid="uid://bdqhq4smqet7g" path="res://Framework/GodotGameFrameworkCore/Localization/localization_component.gd" id="15_localization"]
+[ext_resource type="Script" uid="uid://dagwhgpw2jxc2" path="res://Framework/GodotGameFrameworkCore/Scene/scene_component.gd" id="16_scene"]
+[ext_resource type="Script" uid="uid://bdxs6wpo45syj" path="res://Framework/GodotGameFrameworkCore/Entity/entity_component.gd" id="17_entity"]
+[ext_resource type="Script" uid="uid://cod5lknqd1ldd" path="res://Framework/GodotGameFrameworkCore/UI/ui_component.gd" id="18_ui"]
+[ext_resource type="Script" uid="uid://1a0qrnmttmcw" path="res://Framework/GodotGameFrameworkCore/Sound/sound_component.gd" id="19_sound"]
+[ext_resource type="Script" uid="uid://c7hpb64mxl6ap" path="res://Framework/GodotGameFrameworkCore/Debugger/debugger_component.gd" id="20_debugger"]
+[ext_resource type="Script" uid="uid://ct37cdlsirmvd" path="res://TheGame/MainPack/Scripts/Procedure/procedure_update.gd" id="21_update"]
+[ext_resource type="Script" uid="uid://bqyixa7gaoej" path="res://TheGame/MainPack/Scripts/Procedure/procedure_prelode.gd" id="22_prelode"]
+[ext_resource type="Script" uid="uid://g2e8gwmd0dqw" path="res://TheGame/MainPack/Scripts/Procedure/procedure_game.gd" id="23_game"]
+[ext_resource type="Resource" uid="uid://djctqe5r5p4nl" path="res://TheGame/MainPack/Resources/EntityGroupRes.tres" id="24_entitygroupres"]
+[ext_resource type="Resource" uid="uid://ba21sy164x4rl" path="res://TheGame/MainPack/Resources/UIGroupRes.tres" id="25_uigroupres"]
+[ext_resource type="Resource" uid="uid://deyi8ww2xxbrd" path="res://TheGame/MainPack/Resources/SoundGroupRes.tres" id="26_soundgroupres"]
+
+[node name="GameFramework" type="Node"]
+script = ExtResource("1_entry")
+
+[node name="Base" type="Node" parent="."]
+script = ExtResource("2_base")
+enable_editor_res_load = true
+
+[node name="Event" type="Node" parent="."]
+script = ExtResource("3_event")
+
+[node name="Fsm" type="Node" parent="."]
+script = ExtResource("4_fsm")
+
+[node name="Procedure" type="Node" parent="."]
+script = ExtResource("5_procedure")
+enter_procedure = ExtResource("6_launch")
+procedures = Array[Script]([ExtResource("6_launch"), ExtResource("21_update"), ExtResource("22_prelode"), ExtResource("23_game"), ExtResource("7_slice")])
+
+[node name="Setting" type="Node" parent="."]
+script = ExtResource("8_setting")
+
+[node name="DataNode" type="Node" parent="."]
+script = ExtResource("9_datanode")
+
+[node name="ObjectPool" type="Node" parent="."]
+script = ExtResource("10_objectpool")
+
+[node name="WebRequest" type="Node" parent="."]
+script = ExtResource("11_webrequest")
+
+[node name="Download" type="Node" parent="."]
+script = ExtResource("12_download")
+
+[node name="Resource" type="Node" parent="."]
+script = ExtResource("13_resource")
+update_setting_res = ExtResource("14_updatesetting")
+
+[node name="Localization" type="Node" parent="."]
+script = ExtResource("15_localization")
+
+[node name="Scene" type="Node" parent="."]
+script = ExtResource("16_scene")
+
+[node name="Entity" type="Node" parent="."]
+script = ExtResource("17_entity")
+enable_show_entity_update_event = true
+entity_group_res = ExtResource("24_entitygroupres")
+
+[node name="UI" type="Node" parent="."]
+script = ExtResource("18_ui")
+enable_open_ui_form_update_event = true
+ui_group_res = ExtResource("25_uigroupres")
+
+[node name="Sound" type="Node" parent="."]
+script = ExtResource("19_sound")
+enable_play_sound_update_event = true
+sound_group_res = ExtResource("26_soundgroupres")
+
+[node name="Debugger" type="Node" parent="."]
+script = ExtResource("20_debugger")
+active_window_type = 0

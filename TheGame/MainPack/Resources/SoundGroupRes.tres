@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SoundGroupRes" load_steps=6 format=3 uid="uid://deyi8ww2xxbrd"]
+
+[ext_resource type="Script" uid="uid://df730q6h41ht1" path="res://TheGame/MainPack/Scripts/Resources/sound_group_config.gd" id="1_dkdvx"]
+[ext_resource type="Script" uid="uid://bt4vj1qr56a02" path="res://TheGame/MainPack/Scripts/Resources/sound_group_res.gd" id="2_mknsg"]
+
+[sub_resource type="Resource" id="Resource_v6xv8"]
+script = ExtResource("1_dkdvx")
+name = "Music"
+agent_counts = 2
+
+[sub_resource type="Resource" id="Resource_fwloe"]
+script = ExtResource("1_dkdvx")
+name = "SFX"
+agent_counts = 8
+
+[sub_resource type="Resource" id="Resource_kkwdu"]
+script = ExtResource("1_dkdvx")
+name = "UI"
+agent_counts = 4
+
+[resource]
+script = ExtResource("2_mknsg")
+sound_groups = Array[ExtResource("1_dkdvx")]([SubResource("Resource_v6xv8"), SubResource("Resource_fwloe"), SubResource("Resource_kkwdu")])

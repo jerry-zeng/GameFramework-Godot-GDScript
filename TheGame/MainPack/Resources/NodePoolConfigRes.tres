@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NodePoolConfig" format=3 uid="uid://pumdstkerbev"]
+
+[ext_resource type="Script" path="res://TheGame/MainPack/Scripts/Resources/node_pool_config.gd" id="1_8jdg"]
+[ext_resource type="Script" path="res://TheGame/MainPack/Scripts/Resources/pool_entry.gd" id="1_j1vs4"]
+
+[sub_resource type="Resource" id="Resource_lqe6w"]
+script = ExtResource("1_j1vs4")
+scene = "res://TheGame/Entitys/Drop.tscn"
+
+[sub_resource type="Resource" id="Resource_kq84q"]
+script = ExtResource("1_j1vs4")
+scene = "res://TheGame/MainPack/UI/QuestionTips.tscn"
+
+[sub_resource type="Resource" id="Resource_3vwbs"]
+script = ExtResource("1_j1vs4")
+scene = "res://TheGame/UIs/DamagePop.tscn"
+
+[resource]
+script = ExtResource("1_8jdg")
+entries = Array[ExtResource("1_j1vs4")]([SubResource("Resource_lqe6w"), SubResource("Resource_kq84q"), SubResource("Resource_3vwbs")])
+default_expire_time = 300.0
+default_auto_release_interval = 300.0
